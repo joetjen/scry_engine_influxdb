@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Licensed under the Apache License 2.0 (`Apache-2.0`); it was MIT.
+
 ### Added
 
 - Initial release: `Scry.Engine.InfluxDB` -- a real `Scry.Core.EngineBehaviour` implementation over InfluxDB 1.x, via `req` rather than `instream` (confirmed stale -- last Hex release April 2023, no InfluxDB 3.x support -- *and* architecturally disqualified: a compile-time `use Instream.Connection` macro-based module defined in the consuming application, the identical shape that already ruled out `snap` for `scry_engine_elasticsearch`). The `time-series` kind's *fourth* real backend, after `scry_engine_ch`/`scry_engine_redistimeseries`/`scry_engine_loki`, and the first with a genuinely SQL-like native query language (InfluxQL) to translate `WHERE` into for real. `scry_time_series`'s own `LAST`-lowering pass already rewrites into an ordinary `WHERE` predicate before any engine sees the query -- the identical "zero time-series-specific code needed" finding established three times over already -- so this package's own real work is `Scry.Engine.InfluxDB.WhereTranslator`.
